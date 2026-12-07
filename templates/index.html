@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Генератор расписания (Прототип)</title>
+</head>
+<body>
+    <h1>Генерация расписания</h1>
+
+    <form method="POST" enctype="multipart/form-data">
+        <input type="file" name="json_file" accept=".json" required>
+        <button type="submit">Сгенерировать</button>
+    </form>
+
+    {% if error %}
+        <p style="color: red;">{{ error }}</p>
+    {% endif %}
+
+    {% if result %}
+        <h3>Итоговый штраф: {{ result.penalty }}</h3>
+
+        {% if result.conflicts %}
+            <ul>
+                {% for c in result.conflicts %}
+                    <li style="color: orange;">{{ c }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+        <table border="1" cellpadding="6">
+            <tr>
+                <th>Группа</th>
+                <th>День</th>
+                <th>Пара</th>
+                <th>Предмет</th>
+                <th>Преподаватель</th>
+                <th>Аудитория</th>
+            </tr>
+            {% for row in result.schedule %}
+            <tr>
+                <td>{{ row.group }}</td>
+                <td>{{ row.day }}</td>
+                <td>{{ row.pair }}</td>
+                <td>{{ row.subject }}</td>
+                <td>{{ row.teacher }}</td>
+                <td>{{ row.classroom }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% endif %}
+</body>
+</html>

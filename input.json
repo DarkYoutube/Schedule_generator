@@ -1,0 +1,30 @@
+{
+  "settings": {
+    "days": ["Пн", "Вт", "Ср"],
+    "pairs_per_day": 3,
+    "breaks_minutes": {
+      "1-2": 10,
+      "2-3": 25
+    }
+  },
+  "groups": ["ИКБО-01-25", "ИКБО-02-25"],
+  "teachers": [
+    {"id": "t1", "name": "Иванов И.И.", "unavailable": [{"day": "Пн", "pair": 1}]},
+    {"id": "t2", "name": "Петрова А.С.", "unavailable": []}
+  ],
+  "classrooms": [
+    {"id": "А-101"},
+    {"id": "Б-405"}
+  ],
+  "transition_rules": [
+    {"from": "А-101", "to": "Б-405", "minutes": 20},
+    {"from": "Б-405", "to": "А-101", "minutes": 20}
+  ],
+  "lessons": [
+    {"group": "ИКБО-01-25", "subject": "Матан", "teacher_id": "t1"},
+    {"group": "ИКБО-01-25", "subject": "Физика", "teacher_id": "t2"},
+    {"group": "ИКБО-01-25", "subject": "Информатика", "teacher_id": "t2"},
+    {"group": "ИКБО-02-25", "subject": "Матан", "teacher_id": "t1"},
+    {"group": "ИКБО-02-25", "subject": "Физика", "teacher_id": "t2"}
+  ]
+}
