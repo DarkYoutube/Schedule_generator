@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Расписание занятий</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">📅</div>
+      <div>
+        <h1>Расписание занятий</h1>
+        <small>Учёт времени переходов между аудиториями</small>
+      </div>
+    </div>
+    <div class="spacer"></div>
+    <button class="theme-toggle" id="themeBtn" aria-label="Сменить тему"></button>
+    <div class="user">👤 Диспетчер</div>
+  </header>
+
+  <main class="layout">
+    <aside>
+      <!-- Шаг 1: данные для генерации (тот же формат, что у input.json на бэкенде) -->
+      <section class="card">
+        <h2><span class="step">1</span>Данные и ограничения</h2>
+        <label class="dropzone" id="dropzone">
+          <input type="file" id="fileInput" accept=".json,application/json" hidden>
+          <b>Перетащите JSON-файл сюда</b>или нажмите, чтобы выбрать
+        </label>
+        <div class="row">
+          <button class="btn" id="sampleBtn">Загрузить пример</button>
+          <button class="btn" id="templateBtn">Скачать шаблон JSON</button>
+        </div>
+        <div class="chips" id="chips"></div>
+        <div id="rules"></div>
+      </section>
+
+      <!-- Шаг 2: генерация -->
+      <section class="card">
+        <h2><span class="step">2</span>Генерация</h2>
+        <div class="fields">
+          <label class="field">Где считать
+            <select id="modeSel">
+              <option value="server">Сервер (Python)</option>
+              <option value="browser">В браузере (демо)</option>
+            </select>
+          </label>
+          <label class="field">Поколений
+            <input type="number" id="gens" value="300" min="10" max="5000">
+          </label>
+        </div>
+        <button class="btn primary big" id="genBtn" disabled>⚡ Сгенерировать расписание</button>
+        <div class="progress"><i id="progressBar"></i></div>
+        <div class="muted" id="genStatus">Сначала загрузите данные.</div>
+      </section>
+
+      <!-- Шаг 3: экспорт -->
+      <section class="card">
+        <h2><span class="step">3</span>Экспорт</h2>
+        <div class="row row-first">
+          <button class="btn" id="icsBtn" disabled>📆 .ics для группы</button>
+          <button class="btn" id="jsonBtn" disabled>⬇ JSON</button>
+        </div>
+        <p class="muted note">Файл .ics формируется для группы, выбранной в фильтре справа.</p>
+      </section>
+    </aside>
+
+    <section>
+      <h2 class="page-title">Составление расписания</h2>
+
+      <div class="stats">
+        <div class="stat"><b id="statLessons">0</b><span>пар в расписании</span></div>
+        <div class="stat" id="statHardBox"><b id="statHard">0</b><span>конфликтов</span></div>
+        <div class="stat warn"><b id="statSoft">0</b><span>«окон»</span></div>
+        <div class="stat"><b id="statScore">—</b><span>штраф (меньше — лучше)</span></div>
+      </div>
+
+      <section class="card">
+        <div class="tools">
+          <div class="seg" id="viewBy">
+            <button data-k="g" class="active">Группа</button>
+            <button data-k="t">Преподаватель</button>
+            <button data-k="r">Аудитория</button>
+          </div>
+          <select id="viewVal"></select>
+          <span class="spacer"></span>
+          <span class="muted">Перетащите пару в другую ячейку для ручной правки</span>
+        </div>
+        <div class="grid-wrap" id="grid"></div>
+        <div class="legend">
+          <span><i class="sw bad"></i>Конфликт</span>
+          <span><i class="sw ring"></i>«Окно» рядом</span>
+          <span>Цвет карточки — дисциплина</span>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Проверка на конфликты</h2>
+        <div id="conflicts"><div class="muted">Пока нечего проверять.</div></div>
+      </section>
+    </section>
+  </main>
+
+  <div id="toast" role="status"></div>
+
+  <!-- Порядок важен: каждый файл использует те, что подключены выше -->
+  <script src="js/config.js"></script>
+  <script src="js/sample-data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/validator.js"></script>
+  <script src="js/generator.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/exporter.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
