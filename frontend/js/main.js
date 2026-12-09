@@ -2,7 +2,7 @@
 (function () {
   const { store, ui, config } = App, $ = ui.$;
 
-  /* ---------- 1. Загрузка данных ---------- */
+  /* 1. Загрузка данных */
   function loadData(obj, okText) {
     try { store.setData(obj); }
     catch (e) { ui.toast('Ошибка: ' + e.message); return; }
@@ -30,7 +30,7 @@
   $('#sampleBtn').onclick = () => loadData(App.sampleData, 'Загружен пример данных');
   $('#templateBtn').onclick = () => App.exporter.template();
 
-  /* ---------- 2. Генерация (UC1) ---------- */
+  /* 2. Генерация (UC1) */
   // по умолчанию — сервер, если страница открыта по http(s); при открытии файла двойным кликом — браузер
   $('#modeSel').value = location.protocol.startsWith('http') ? 'server' : 'browser';
   $('#gens').value = config.GENERATIONS;
@@ -68,7 +68,7 @@
     btn.disabled = false;
   };
 
-  /* ---------- Фильтр просмотра ---------- */
+  /* Фильтр просмотра */
   $('#viewBy').onclick = e => {
     const b = e.target.closest('button');
     if (!b || !store.data) return;
@@ -79,7 +79,7 @@
   };
   $('#viewVal').onchange = e => { store.viewVal = e.target.value; ui.refresh(); };
 
-  /* ---------- Ручная правка перетаскиванием (UC4) ---------- */
+  /* Ручная правка перетаскиванием (UC4) */
   const grid = $('#grid');
   grid.addEventListener('dragstart', e => {
     const c = e.target.closest('.lesson');
@@ -103,14 +103,14 @@
     ui.toast(hard ? `Пара перенесена, конфликтов: ${hard}` : 'Пара перенесена, конфликтов нет');
   });
 
-  /* ---------- 3. Экспорт (UC5) ---------- */
+  /* 3. Экспорт (UC5) */
   $('#icsBtn').onclick = () => {
     App.exporter.ics(store.viewBy === 'g' ? store.viewVal : store.data.groups[0]);
     ui.toast('Файл .ics готов');
   };
   $('#jsonBtn').onclick = () => App.exporter.schedule();
 
-  /* ---------- Тема ---------- */
+  /* Тема */
   const root = document.documentElement, tb = $('#themeBtn');
   function applyTheme(t) {
     root.dataset.theme = t;
