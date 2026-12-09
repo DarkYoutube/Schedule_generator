@@ -6,10 +6,8 @@
 window.App = window.App || {};
 
 App.api = {
-  /** mode: 'server' — считает Python, 'browser' — демо в браузере. Возвращает {penalty, conflicts, schedule}. */
-  async generate(data, generations, mode, onProgress) {
-    if (mode === 'browser') return App.generator.run(data, generations, onProgress);
-
+  /** Расписание строит только сервер (Python, scheduler.py). Возвращает {penalty, conflicts, schedule}. */
+  async generate(data, generations) {
     let res;
     try {
       res = await fetch(App.config.API_URL, {
@@ -18,7 +16,7 @@ App.api = {
         body: JSON.stringify({ data, generations })
       });
     } catch (e) {
-      throw new Error('Сервер недоступен. Запустите app.py или выберите «В браузере».');
+      throw new Error('Сервер недоступен. Запустите app.py.');
     }
     const json = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(json.error || ('Сервер ответил ошибкой ' + res.status));

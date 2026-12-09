@@ -31,23 +31,16 @@
   $('#templateBtn').onclick = () => App.exporter.template();
 
   /* 2. Генерация (UC1) */
-  // по умолчанию — сервер, если страница открыта по http(s); при открытии файла двойным кликом — браузер
-  $('#modeSel').value = location.protocol.startsWith('http') ? 'server' : 'browser';
   $('#gens').value = config.GENERATIONS;
 
   $('#genBtn').onclick = async () => {
-    const btn = $('#genBtn'), mode = $('#modeSel').value;
+    const btn = $('#genBtn');
     const gens = Math.max(10, Math.min(5000, +$('#gens').value || config.GENERATIONS));
     btn.disabled = true;
     $('#progressBar').style.width = '0';
-    $('#genStatus').textContent = mode === 'server' ? 'Сервер считает расписание…' : 'Считаем в браузере…';
+    $('#genStatus').textContent = 'Сервер считает расписание…';
     try {
-      const res = await App.api.generate(store.data, gens, mode, p => {   // прогресс есть только в режиме «браузер»
-        $('#progressBar').style.width = (p.gen / p.total * 100) + '%';
-        $('#genStatus').textContent = `Поколение ${p.gen} из ${p.total} · штраф ${p.penalty}`;
-        store.lessons = p.lessons;
-        ui.refresh();
-      });
+      const res = await App.api.generate(store.data, gens);
       store.lessons = res.schedule;
       ui.refresh();
       $('#progressBar').style.width = '100%';
